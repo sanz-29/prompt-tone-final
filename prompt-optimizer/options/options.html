@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromptTone settings</title>
+  <link rel="stylesheet" href="../ui/theme.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="options-page" id="options-app" aria-labelledby="options-title">
+    <header class="options-header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon-48.svg" alt="" width="40" height="40" />
+        <div class="brand-copy">
+          <p class="brand-eyebrow">PromptTone V2</p>
+          <h1 id="options-title">Settings</h1>
+          <p class="brand-subtitle">Secure provider configuration and local preferences.</p>
+        </div>
+      </div>
+      <p id="options-provider-status" class="status-pill status-line" role="status" aria-live="polite">
+        Checking provider status…
+      </p>
+    </header>
+
+    <div class="options-grid">
+      <section class="settings-section provider-section" aria-labelledby="provider-heading">
+        <div class="section-heading">
+          <span class="section-step" aria-hidden="true">1</span>
+          <div>
+            <p class="section-eyebrow">Provider</p>
+            <h2 id="provider-heading">AI provider &amp; model</h2>
+            <p class="section-subtitle">Choose the provider used for AI optimization.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label for="provider-select">Provider</label>
+            <select id="provider-select">
+              <option value="">Not selected</option>
+              <option value="openai">OpenAI</option>
+              <option value="gemini">Gemini</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="openrouter">OpenRouter</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="model-input">Model identifier</label>
+            <input
+              id="model-input"
+              type="text"
+              maxlength="128"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Provider default"
+              aria-describedby="model-hint model-error"
+              disabled
+            />
+            <p id="model-hint" class="field-hint">Select a provider to configure a model.</p>
+            <p id="model-error" class="field-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="save-provider-button" class="primary-button">Save provider settings</button>
+        </div>
+        <p id="provider-save-status" class="status-message" role="status" aria-live="polite"></p>
+
+        <div class="permission-card">
+          <div class="permission-heading">
+            <h3>Provider access</h3>
+            <p id="permission-status" class="status-line">Provider permission status unavailable.</p>
+          </div>
+          <p class="field-hint">
+            AI optimization sends your prompt directly from this browser to the selected provider.
+            PromptTone requests access only for the provider you choose, and only when you press the button below.
+            Optimization requires provider access and a session API key.
+          </p>
+          <button type="button" id="grant-permission-button" class="secondary-button compact-button" hidden>
+            Allow provider access
+          </button>
+          <p id="permission-status-message" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="settings-section key-section" aria-labelledby="key-heading">
+        <div class="section-heading">
+          <span class="section-step" aria-hidden="true">2</span>
+          <div>
+            <p class="section-eyebrow">Credentials</p>
+            <h2 id="key-heading">API key</h2>
+            <p class="section-subtitle">Your key is kept in memory only for this browser session.</p>
+          </div>
+        </div>
+
+        <p id="key-status" class="status-banner status-line">API key status unavailable.</p>
+        <div class="field">
+          <label for="api-key-input">Provider API key</label>
+          <input
+            id="api-key-input"
+            type="password"
+            maxlength="512"
+            autocomplete="new-password"
+            spellcheck="false"
+            aria-describedby="key-session-note key-status-message"
+            disabled
+          />
+          <p id="key-session-note" class="field-hint note-card">
+            Session-only: the key is never written to local or synced browser storage and is cleared
+            when the browser session ends. You will need to enter it again after restarting Firefox.
+            The stored key is never displayed or returned by the extension.
+          </p>
+        </div>
+        <p id="key-status-message" class="status-message" role="status" aria-live="polite"></p>
+        <div class="button-row key-actions">
+          <button type="button" id="save-key-button" class="primary-button" disabled>Save API key</button>
+          <button type="button" id="clear-key-button" class="secondary-button" disabled>Clear API key</button>
+        </div>
+      </section>
+
+      <section class="settings-section preferences-section" aria-labelledby="preferences-heading">
+        <div class="section-heading">
+          <span class="section-step" aria-hidden="true">3</span>
+          <div>
+            <p class="section-eyebrow">Preferences</p>
+            <h2 id="preferences-heading">Local preferences</h2>
+            <p class="section-subtitle">These non-secret settings are stored locally in your browser.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label for="default-mode-select">Default optimization mode</label>
+            <select id="default-mode-select">
+              <option value="auto">Auto (detect intent)</option>
+              <option value="general">General</option>
+              <option value="coding">Coding</option>
+              <option value="learning">Learning</option>
+              <option value="research">Research</option>
+              <option value="business">Business</option>
+              <option value="creative">Creative</option>
+            </select>
+          </div>
+          <div class="field toggle-field">
+            <label class="toggle-row" for="history-enabled">
+              <input type="checkbox" id="history-enabled" />
+              <span>Save prompt history locally</span>
+            </label>
+            <p class="field-hint">
+              Disabled by default. When enabled, original and optimized prompts are stored
+              on this device (up to 50 entries, kept for 30 days) and can be deleted or cleared.
+              History never includes API keys, headers, or raw provider responses. Stored
+              entries are hidden and no new entries are created while history is disabled.
+            </p>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" id="save-preferences-button" class="primary-button">Save preferences</button>
+        </div>
+        <p id="preferences-status" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <p class="footer-note">
+      PromptTone never automatically submits prompts to a website. Review every result before using it.
+    </p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromptTone V2</title>
+  <link rel="stylesheet" href="../ui/theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup" id="popup-app" aria-labelledby="app-title">
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon-48.svg" alt="" width="32" height="32" />
+        <div class="brand-copy">
+          <h1 id="app-title">PromptTone <span class="brand-version">V2</span></h1>
+          <p class="brand-subtitle">Make every prompt better.</p>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="settings-button"
+        class="icon-button settings-button"
+        aria-label="Open PromptTone settings"
+        title="Settings"
+      >
+        <svg class="settings-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path
+            d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          />
+          <path
+            d="M19.4 13.5a7.5 7.5 0 0 0 0-3l1.5-.87-1.5-2.6-1.56.9a7.4 7.4 0 0 0-2.6-1.5V4.5h-3v1.93a7.4 7.4 0 0 0-2.6 1.5l-1.56-.9-1.5 2.6 1.5.87a7.5 7.5 0 0 0 0 3l-1.5.87 1.5 2.6 1.56-.9a7.4 7.4 0 0 0 2.6 1.5v1.93h3v-1.93a7.4 7.4 0 0 0 2.6-1.5l1.56.9 1.5-2.6-1.5-.87Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <div class="popup-scroll" id="popup-scroll">
+      <section class="context-card" aria-labelledby="status-heading">
+        <h2 id="status-heading" class="sr-only">Extension status</h2>
+        <p id="provider-status" class="status-line status-clamp" role="status" aria-live="polite">
+          Checking provider status…
+        </p>
+        <div class="context-row">
+          <p id="site-status" class="status-line status-clamp" role="status" aria-live="polite">
+            Checking active page…
+          </p>
+          <button type="button" id="load-page-button" class="secondary-button compact-button">
+            Read page
+          </button>
+        </div>
+      </section>
+
+      <div id="editor-view" class="view-panel">
+        <form id="optimize-form" class="editor-form" novalidate>
+          <div class="field">
+            <div class="label-row">
+              <label for="prompt-input">Your prompt</label>
+              <button type="button" id="clear-prompt-button" class="link-button compact-link">Clear</button>
+            </div>
+            <textarea
+              id="prompt-input"
+              class="prompt-textarea"
+              name="prompt"
+              rows="5"
+              maxlength="20000"
+              spellcheck="true"
+              placeholder="Write or paste the prompt you want to improve…"
+              aria-describedby="prompt-help prompt-error char-count"
+            ></textarea>
+            <div class="field-meta prompt-meta">
+              <span id="prompt-help">Plain text. The page changes only when you choose Insert.</span>
+              <span id="char-count" class="char-count" aria-live="polite">0 / 20,000</span>
+            </div>
+            <p id="prompt-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="settings-panel">
+            <div class="field-grid">
+              <div class="field">
+                <label for="mode-select">Optimization mode</label>
+                <select id="mode-select" name="mode">
+                  <option value="auto">Auto (detect intent)</option>
+                  <option value="general">General</option>
+                  <option value="coding">Coding</option>
+                  <option value="learning">Learning</option>
+                  <option value="research">Research</option>
+                  <option value="business">Business</option>
+                  <option value="creative">Creative</option>
+                </select>
+                <p id="mode-hint" class="field-hint">Auto uses local intent detection; choosing a mode overrides it.</p>
+              </div>
+              <div class="field">
+                <label for="provider-select">AI provider</label>
+                <select id="provider-select" name="provider">
+                  <option value="">Not selected</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="openrouter">OpenRouter</option>
+                </select>
+                <p id="provider-hint" class="field-hint">Requires a provider, provider access, and a session API key.</p>
+              </div>
+            </div>
+
+            <div class="field" id="model-field">
+              <label for="model-input">Model identifier</label>
+              <input
+                id="model-input"
+                name="model"
+                type="text"
+                maxlength="128"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Provider default"
+                aria-describedby="model-hint model-error"
+                disabled
+              />
+              <p id="model-hint" class="field-hint">Select a provider to configure a model.</p>
+              <p id="model-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="setup-card">
+              <p id="key-status" class="status-line status-clamp">API key status unavailable.</p>
+              <p id="permission-status" class="status-line status-clamp">Provider permission status unavailable.</p>
+              <div class="setup-actions">
+                <button type="button" id="grant-permission-button" class="secondary-button compact-button" hidden>
+                  Allow provider access
+                </button>
+                <button type="button" id="open-settings-button" class="link-button compact-link">
+                  Manage provider settings
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <section id="result-view" class="result-view" aria-labelledby="result-heading" hidden>
+        <div class="section-heading">
+          <h2 id="result-heading">Optimized prompt</h2>
+          <span id="result-status" class="badge">Not optimized</span>
+        </div>
+        <p id="result-meta" class="result-meta"></p>
+        <div id="result-output" class="result-output" tabindex="0" role="region" aria-label="Optimized prompt"></div>
+        <p id="result-note" class="field-hint">Review the result before using it.</p>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-heading">
+        <div class="section-heading">
+          <h2 id="history-heading">Local history</h2>
+          <span id="history-count" class="badge">0</span>
+        </div>
+        <label class="toggle-row" for="history-enabled">
+          <input type="checkbox" id="history-enabled" />
+          <span>Save prompt history on this device</span>
+        </label>
+        <p class="field-hint">
+          Off by default. When enabled, original and optimized prompts are stored locally
+          (up to 50 entries, kept for 30 days) and can be deleted individually or cleared.
+          API keys are never included.
+        </p>
+        <p id="history-status" class="status-message" role="status" aria-live="polite"></p>
+        <ul id="history-list" class="history-list" aria-live="polite"></ul>
+        <p id="history-empty" class="empty-state">No local history yet.</p>
+        <button type="button" id="clear-history-button" class="link-button danger-link compact-link">
+          Clear all history
+        </button>
+      </section>
+    </div>
+
+    <footer class="popup-footer" aria-label="Prompt actions">
+      <div class="editor-actions">
+        <p id="optimize-status" class="status-message footer-status" role="status" aria-live="polite"></p>
+        <button type="submit" form="optimize-form" id="optimize-button" class="primary-button optimize-button">
+          <span id="optimize-spinner" class="spinner" aria-hidden="true" hidden></span>
+          <span id="optimize-button-label">Optimize with AI</span>
+        </button>
+      </div>
+
+      <div class="result-actions">
+        <p id="result-action-status" class="status-message footer-status" role="status" aria-live="polite"></p>
+        <div class="button-row result-primary-actions">
+          <button type="button" id="copy-result-button" class="primary-button">Copy result</button>
+          <button type="button" id="insert-result-button" class="secondary-button">Insert into page</button>
+        </div>
+        <div class="button-row result-secondary-actions">
+          <button type="button" id="optimize-again-button" class="secondary-button compact-button">Optimize again</button>
+          <button type="button" id="edit-again-button" class="link-button compact-link">Back to edit</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
