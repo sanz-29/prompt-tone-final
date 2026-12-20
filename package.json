@@ -1,0 +1,30 @@
+{
+  "name": "prompttone-v2-development",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\" \"tests/providers/*.test.js\" \"tests/prompt/*.test.js\" \"tests/ui/*.test.js\" \"tests/content/*.test.js\" \"tests/history/*.test.js\" \"tests/keyboard/*.test.js\" \"tests/integration/*.test.js\"",
+    "lint:firefox": "web-ext lint --source-dir prompt-optimizer --output text"
+  },
+  "devDependencies": {
+    "web-ext": "10.10.0"
+  },
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanz-29/prompt-tone.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sanz-29/prompt-tone/issues"
+  },
+  "homepage": "https://github.com/sanz-29/prompt-tone#readme"
+}
